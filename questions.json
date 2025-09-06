@@ -1,0 +1,362 @@
+[
+  {
+    "id": "js-001",
+    "category": "JavaScript",
+    "difficulty": "easy",
+    "question": "Which method converts a JSON string to an object?",
+    "options": ["JSON.parse()", "JSON.stringify()", "Object.assign()", "toJSON()"],
+    "answerIndex": 0,
+    "explanation": "JSON.parse() converts a JSON string into a JavaScript object."
+  },
+  {
+    "id": "js-002",
+    "category": "JavaScript",
+    "difficulty": "easy",
+    "question": "What is the correct way to declare a variable in JavaScript?",
+    "options": ["var name = 'John'", "variable name = 'John'", "v name = 'John'", "declare name = 'John'"],
+    "answerIndex": 0,
+    "explanation": "The 'var' keyword is used to declare variables in JavaScript."
+  },
+  {
+    "id": "js-003",
+    "category": "JavaScript",
+    "difficulty": "easy",
+    "question": "Which operator is used for strict equality comparison?",
+    "options": ["==", "===", "!=", "!=="],
+    "answerIndex": 1,
+    "explanation": "The '===' operator performs strict equality comparison without type coercion."
+  },
+  {
+    "id": "js-004",
+    "category": "JavaScript",
+    "difficulty": "medium",
+    "question": "What will be the output of: console.log(typeof null)?",
+    "options": ["null", "object", "undefined", "string"],
+    "answerIndex": 1,
+    "explanation": "typeof null returns 'object' due to a historical bug in JavaScript."
+  },
+  {
+    "id": "js-005",
+    "category": "JavaScript",
+    "difficulty": "medium",
+    "question": "Which method is used to add an element to the end of an array?",
+    "options": ["push()", "pop()", "shift()", "unshift()"],
+    "answerIndex": 0,
+    "explanation": "The push() method adds one or more elements to the end of an array."
+  },
+  {
+    "id": "js-006",
+    "category": "JavaScript",
+    "difficulty": "medium",
+    "question": "What is a closure in JavaScript?",
+    "options": ["A function that returns another function", "A function that has access to variables in its outer scope", "A function that takes no parameters", "A function that always returns the same value"],
+    "answerIndex": 1,
+    "explanation": "A closure is a function that has access to variables in its outer (enclosing) scope even after the outer function returns."
+  },
+  {
+    "id": "js-007",
+    "category": "JavaScript",
+    "difficulty": "hard",
+    "question": "What is the difference between 'let' and 'var' in JavaScript?",
+    "options": ["No difference", "let has block scope, var has function scope", "var has block scope, let has function scope", "let is only for constants"],
+    "answerIndex": 1,
+    "explanation": "let has block scope (limited to the block where it's declared), while var has function scope."
+  },
+  {
+    "id": "js-008",
+    "category": "JavaScript",
+    "difficulty": "hard",
+    "question": "What will this code output: (function() { return typeof arguments; })()",
+    "options": ["arguments", "object", "array", "undefined"],
+    "answerIndex": 1,
+    "explanation": "The arguments object is an array-like object, and typeof returns 'object' for it."
+  },
+  {
+    "id": "js-009",
+    "category": "JavaScript",
+    "difficulty": "hard",
+    "question": "Which of the following is NOT a JavaScript data type?",
+    "options": ["number", "boolean", "character", "symbol"],
+    "answerIndex": 2,
+    "explanation": "JavaScript doesn't have a separate 'character' type. Characters are represented as strings."
+  },
+  {
+    "id": "js-010",
+    "category": "JavaScript",
+    "difficulty": "medium",
+    "question": "What does the 'this' keyword refer to in JavaScript?",
+    "options": ["The current function", "The global object", "The object that owns the current code", "The parent object"],
+    "answerIndex": 2,
+    "explanation": "The 'this' keyword refers to the object that owns the current code being executed."
+  },
+  {
+    "id": "html-001",
+    "category": "HTML",
+    "difficulty": "easy",
+    "question": "What does HTML stand for?",
+    "options": ["HyperText Markup Language", "High-level Text Markup Language", "Home Tool Markup Language", "Hyperlink and Text Markup Language"],
+    "answerIndex": 0,
+    "explanation": "HTML stands for HyperText Markup Language."
+  },
+  {
+    "id": "html-002",
+    "category": "HTML",
+    "difficulty": "easy",
+    "question": "Which tag is used to create a hyperlink?",
+    "options": ["<link>", "<a>", "<href>", "<url>"],
+    "answerIndex": 1,
+    "explanation": "The <a> tag is used to create hyperlinks in HTML."
+  },
+  {
+    "id": "html-003",
+    "category": "HTML",
+    "difficulty": "easy",
+    "question": "What is the correct HTML element for the largest heading?",
+    "options": ["<h6>", "<heading>", "<h1>", "<head>"],
+    "answerIndex": 2,
+    "explanation": "<h1> is the largest heading element in HTML."
+  },
+  {
+    "id": "html-004",
+    "category": "HTML",
+    "difficulty": "medium",
+    "question": "Which attribute is used to specify an alternative text for an image?",
+    "options": ["title", "alt", "src", "href"],
+    "answerIndex": 1,
+    "explanation": "The 'alt' attribute provides alternative text for images, important for accessibility."
+  },
+  {
+    "id": "html-005",
+    "category": "HTML",
+    "difficulty": "medium",
+    "question": "What is the purpose of the <meta> tag?",
+    "options": ["To create metadata about the HTML document", "To create a table", "To create a form", "To create a list"],
+    "answerIndex": 0,
+    "explanation": "The <meta> tag provides metadata about the HTML document, such as character encoding, viewport settings, etc."
+  },
+  {
+    "id": "html-006",
+    "category": "HTML",
+    "difficulty": "medium",
+    "question": "Which HTML5 element is used for navigation?",
+    "options": ["<nav>", "<navigation>", "<menu>", "<navigate>"],
+    "answerIndex": 0,
+    "explanation": "The <nav> element is used to define a set of navigation links."
+  },
+  {
+    "id": "html-007",
+    "category": "HTML",
+    "difficulty": "hard",
+    "question": "What is the difference between <div> and <span> elements?",
+    "options": ["No difference", "<div> is block-level, <span> is inline", "<span> is block-level, <div> is inline", "Both are inline"],
+    "answerIndex": 1,
+    "explanation": "<div> is a block-level element that takes up the full width, while <span> is an inline element."
+  },
+  {
+    "id": "html-008",
+    "category": "HTML",
+    "difficulty": "hard",
+    "question": "Which attribute makes an input field required in HTML5?",
+    "options": ["mandatory", "required", "must", "necessary"],
+    "answerIndex": 1,
+    "explanation": "The 'required' attribute makes an input field mandatory in HTML5 forms."
+  },
+  {
+    "id": "html-009",
+    "category": "HTML",
+    "difficulty": "hard",
+    "question": "What does the 'defer' attribute do in a script tag?",
+    "options": ["Prevents the script from loading", "Delays script execution until HTML parsing is complete", "Makes the script asynchronous", "Removes the script"],
+    "answerIndex": 1,
+    "explanation": "The 'defer' attribute delays script execution until the HTML document has been completely parsed."
+  },
+  {
+    "id": "html-010",
+    "category": "HTML",
+    "difficulty": "medium",
+    "question": "Which tag is used to create an unordered list?",
+    "options": ["<ol>", "<ul>", "<li>", "<list>"],
+    "answerIndex": 1,
+    "explanation": "The <ul> tag creates an unordered (bulleted) list."
+  },
+  {
+    "id": "css-001",
+    "category": "CSS",
+    "difficulty": "easy",
+    "question": "Which CSS property is used to change the text color?",
+    "options": ["font-color", "text-color", "color", "text-style"],
+    "answerIndex": 2,
+    "explanation": "The 'color' property is used to set the text color in CSS."
+  },
+  {
+    "id": "css-002",
+    "category": "CSS",
+    "difficulty": "easy",
+    "question": "How do you select an element with id 'header' in CSS?",
+    "options": ["#header", ".header", "header", "*header"],
+    "answerIndex": 0,
+    "explanation": "The '#' symbol is used to select elements by their ID in CSS."
+  },
+  {
+    "id": "css-003",
+    "category": "CSS",
+    "difficulty": "easy",
+    "question": "Which property is used to change the background color?",
+    "options": ["bg-color", "background-color", "color", "background"],
+    "answerIndex": 1,
+    "explanation": "The 'background-color' property sets the background color of an element."
+  },
+  {
+    "id": "css-004",
+    "category": "CSS",
+    "difficulty": "medium",
+    "question": "What does CSS stand for?",
+    "options": ["Computer Style Sheets", "Creative Style Sheets", "Cascading Style Sheets", "Colorful Style Sheets"],
+    "answerIndex": 2,
+    "explanation": "CSS stands for Cascading Style Sheets."
+  },
+  {
+    "id": "css-005",
+    "category": "CSS",
+    "difficulty": "medium",
+    "question": "Which property is used to control the space between elements?",
+    "options": ["spacing", "margin", "padding", "border"],
+    "answerIndex": 1,
+    "explanation": "The 'margin' property controls the space outside an element's border."
+  },
+  {
+    "id": "css-006",
+    "category": "CSS",
+    "difficulty": "medium",
+    "question": "What is the default value of the 'position' property?",
+    "options": ["relative", "absolute", "fixed", "static"],
+    "answerIndex": 3,
+    "explanation": "The default value of the 'position' property is 'static'."
+  },
+  {
+    "id": "css-007",
+    "category": "CSS",
+    "difficulty": "hard",
+    "question": "What is the difference between 'margin' and 'padding'?",
+    "options": ["No difference", "Margin is inside, padding is outside", "Margin is outside, padding is inside", "Both are the same"],
+    "answerIndex": 2,
+    "explanation": "Margin is the space outside an element's border, while padding is the space inside the border."
+  },
+  {
+    "id": "css-008",
+    "category": "CSS",
+    "difficulty": "hard",
+    "question": "Which CSS property is used to create rounded corners?",
+    "options": ["corner-radius", "border-radius", "round-corners", "border-round"],
+    "answerIndex": 1,
+    "explanation": "The 'border-radius' property is used to create rounded corners on elements."
+  },
+  {
+    "id": "css-009",
+    "category": "CSS",
+    "difficulty": "hard",
+    "question": "What does 'box-sizing: border-box' do?",
+    "options": ["Includes padding and border in element's total width", "Excludes padding and border from element's total width", "Only includes padding", "Only includes border"],
+    "answerIndex": 0,
+    "explanation": "border-box includes padding and border in the element's total width and height."
+  },
+  {
+    "id": "css-010",
+    "category": "CSS",
+    "difficulty": "medium",
+    "question": "Which property is used to make text bold?",
+    "options": ["font-weight", "text-weight", "bold", "font-style"],
+    "answerIndex": 0,
+    "explanation": "The 'font-weight' property is used to make text bold or set its weight."
+  },
+  {
+    "id": "gen-001",
+    "category": "General",
+    "difficulty": "easy",
+    "question": "What is the capital of France?",
+    "options": ["London", "Berlin", "Paris", "Madrid"],
+    "answerIndex": 2,
+    "explanation": "Paris is the capital and largest city of France."
+  },
+  {
+    "id": "gen-002",
+    "category": "General",
+    "difficulty": "easy",
+    "question": "How many days are in a leap year?",
+    "options": ["365", "366", "364", "367"],
+    "answerIndex": 1,
+    "explanation": "A leap year has 366 days, with February having 29 days instead of 28."
+  },
+  {
+    "id": "gen-003",
+    "category": "General",
+    "difficulty": "easy",
+    "question": "What is the largest planet in our solar system?",
+    "options": ["Earth", "Saturn", "Jupiter", "Neptune"],
+    "answerIndex": 2,
+    "explanation": "Jupiter is the largest planet in our solar system."
+  },
+  {
+    "id": "gen-004",
+    "category": "General",
+    "difficulty": "medium",
+    "question": "Who painted the Mona Lisa?",
+    "options": ["Vincent van Gogh", "Pablo Picasso", "Leonardo da Vinci", "Michelangelo"],
+    "answerIndex": 2,
+    "explanation": "Leonardo da Vinci painted the Mona Lisa between 1503 and 1519."
+  },
+  {
+    "id": "gen-005",
+    "category": "General",
+    "difficulty": "medium",
+    "question": "What is the chemical symbol for gold?",
+    "options": ["Go", "Gd", "Au", "Ag"],
+    "answerIndex": 2,
+    "explanation": "Au is the chemical symbol for gold, derived from the Latin word 'aurum'."
+  },
+  {
+    "id": "gen-006",
+    "category": "General",
+    "difficulty": "medium",
+    "question": "In which year did World War II end?",
+    "options": ["1944", "1945", "1946", "1947"],
+    "answerIndex": 1,
+    "explanation": "World War II ended in 1945 with the surrender of Japan."
+  },
+  {
+    "id": "gen-007",
+    "category": "General",
+    "difficulty": "hard",
+    "question": "What is the smallest country in the world?",
+    "options": ["Monaco", "Vatican City", "San Marino", "Liechtenstein"],
+    "answerIndex": 1,
+    "explanation": "Vatican City is the smallest country in the world by both area and population."
+  },
+  {
+    "id": "gen-008",
+    "category": "General",
+    "difficulty": "hard",
+    "question": "Who wrote '1984'?",
+    "options": ["Aldous Huxley", "George Orwell", "Ray Bradbury", "H.G. Wells"],
+    "answerIndex": 1,
+    "explanation": "George Orwell wrote the dystopian novel '1984' published in 1949."
+  },
+  {
+    "id": "gen-009",
+    "category": "General",
+    "difficulty": "hard",
+    "question": "What is the speed of light in a vacuum?",
+    "options": ["299,792,458 m/s", "300,000,000 m/s", "299,000,000 m/s", "301,000,000 m/s"],
+    "answerIndex": 0,
+    "explanation": "The speed of light in a vacuum is exactly 299,792,458 meters per second."
+  },
+  {
+    "id": "gen-010",
+    "category": "General",
+    "difficulty": "medium",
+    "question": "What is the largest ocean on Earth?",
+    "options": ["Atlantic", "Indian", "Arctic", "Pacific"],
+    "answerIndex": 3,
+    "explanation": "The Pacific Ocean is the largest ocean on Earth, covering about 46% of the water surface."
+  }
+]

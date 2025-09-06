@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Quizio - Advanced Quiz Game</title>
+    <meta name="description" content="Test your knowledge with our advanced quiz game featuring multiple categories, difficulty levels, and real-time scoring.">
+    <meta property="og:title" content="Quizio - Advanced Quiz Game">
+    <meta property="og:description" content="Test your knowledge with our advanced quiz game featuring multiple categories, difficulty levels, and real-time scoring.">
+    <meta property="og:type" content="website">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='%236366f1'%3E%3Cpath d='M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div id="app" class="app">
+        <!-- Loading Screen -->
+        <div id="loading-screen" class="loading-screen" data-testid="loading-screen">
+            <div class="loading-spinner"></div>
+            <p>Loading Quiz...</p>
+        </div>
+
+        <!-- Home Screen -->
+        <div id="home-screen" class="screen home-screen" data-testid="home-screen">
+            <header class="app-header">
+                <h1 class="app-title">Quizio</h1>
+                <div class="header-controls">
+                    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle theme" data-testid="theme-toggle">
+                        <svg class="theme-icon" viewBox="0 0 24 24">
+                            <path d="M12 3c-4.97 0-9 4.03-9 9s4.03 9 9 9 9-4.03 9-9c0-.46-.04-.92-.1-1.36-.98 1.37-2.58 2.26-4.4 2.26-2.98 0-5.4-2.42-5.4-5.4 0-1.81.89-3.42 2.26-4.4-.44-.06-.9-.1-1.36-.1z"/>
+                        </svg>
+                    </button>
+                    <button id="sound-toggle" class="sound-toggle" aria-label="Toggle sound" data-testid="sound-toggle">
+                        <svg class="sound-icon" viewBox="0 0 24 24">
+                            <path d="M3 9v6h4l5 5V4L7 9H3zm13.5 3c0-1.77-1.02-3.29-2.5-4.03v8.05c1.48-.73 2.5-2.25 2.5-4.02zM14 3.23v2.06c2.89.86 5 3.54 5 6.71s-2.11 5.85-5 6.71v2.06c4.01-.91 7-4.49 7-8.77s-2.99-7.86-7-8.77z"/>
+                        </svg>
+                    </button>
+                </div>
+            </header>
+
+            <main class="home-content">
+                <div class="welcome-card glass-card">
+                    <h2>Welcome to Quizio</h2>
+                    <p>Test your knowledge with our advanced quiz game featuring multiple categories, difficulty levels, and real-time scoring.</p>
+                </div>
+
+                <div class="settings-card glass-card">
+                    <h3>Quiz Settings</h3>
+                    <div class="settings-grid">
+                        <div class="setting-group">
+                            <label for="difficulty-select">Difficulty</label>
+                            <select id="difficulty-select" data-testid="difficulty-select">
+                                <option value="all">All Levels</option>
+                                <option value="easy">Easy</option>
+                                <option value="medium">Medium</option>
+                                <option value="hard">Hard</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-group">
+                            <label for="category-select">Category</label>
+                            <select id="category-select" data-testid="category-select">
+                                <option value="all">All Categories</option>
+                                <option value="JavaScript">JavaScript</option>
+                                <option value="HTML">HTML</option>
+                                <option value="CSS">CSS</option>
+                                <option value="General">General Knowledge</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-group">
+                            <label for="question-count">Questions</label>
+                            <select id="question-count" data-testid="question-count">
+                                <option value="5">5 Questions</option>
+                                <option value="10" selected>10 Questions</option>
+                                <option value="15">15 Questions</option>
+                                <option value="20">20 Questions</option>
+                            </select>
+                        </div>
+
+                        <div class="setting-group">
+                            <label for="timer-duration">Timer (seconds)</label>
+                            <select id="timer-duration" data-testid="timer-duration">
+                                <option value="15">15 seconds</option>
+                                <option value="20" selected>20 seconds</option>
+                                <option value="30">30 seconds</option>
+                                <option value="45">45 seconds</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="stats-card glass-card">
+                    <h3>Your Stats</h3>
+                    <div class="stats-grid">
+                        <div class="stat-item">
+                            <span class="stat-value" id="best-score">0</span>
+                            <span class="stat-label">Best Score</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="last-score">0</span>
+                            <span class="stat-label">Last Score</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="total-quizzes">0</span>
+                            <span class="stat-label">Quizzes Taken</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="best-streak">0</span>
+                            <span class="stat-label">Best Streak</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="perfect-quizzes">0</span>
+                            <span class="stat-label">Perfect Quizzes</span>
+                        </div>
+                        <div class="stat-item">
+                            <span class="stat-value" id="accuracy-rate">0%</span>
+                            <span class="stat-label">Accuracy Rate</span>
+                        </div>
+                    </div>
+                </div>
+
+                <button id="start-quiz" class="start-button" data-testid="start-quiz">
+                    <span>Start Quiz</span>
+                    <svg class="button-icon" viewBox="0 0 24 24">
+                        <path d="M8 5v14l11-7z"/>
+                    </svg>
+                </button>
+            </main>
+        </div>
+
+        <!-- Quiz Screen -->
+        <div id="quiz-screen" class="screen quiz-screen hidden" data-testid="quiz-screen">
+            <header class="quiz-header">
+                <div class="quiz-header-left">
+                    <button id="quiz-home" class="back-button" aria-label="Back to home">
+                        <svg viewBox="0 0 24 24">
+                            <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                        </svg>
+                    </button>
+                    <div class="quiz-title">Quizio</div>
+                </div>
+                
+                <div class="quiz-header-center">
+                    <div class="progress-info">
+                        <span id="question-counter">1 / 10</span>
+                    </div>
+                </div>
+
+                <div class="quiz-header-right">
+                    <div class="score-display">
+                        <span class="score-label">Score</span>
+                        <span id="current-score" class="score-value" data-testid="current-score">0</span>
+                    </div>
+                    <div class="streak-display">
+                        <span class="streak-label">Streak</span>
+                        <span id="current-streak" class="streak-value">0</span>
+                    </div>
+                    <div class="timer-container" data-testid="timer-container">
+                        <svg class="timer-ring" viewBox="0 0 100 100">
+                            <circle class="timer-bg" cx="50" cy="50" r="45"/>
+                            <circle id="timer-progress" class="timer-progress" cx="50" cy="50" r="45"/>
+                        </svg>
+                        <span id="timer-text" class="timer-text" data-testid="timer-text">20</span>
+                    </div>
+                </div>
+            </header>
+
+            <main class="quiz-content">
+                <div class="question-card glass-card">
+                    <div class="question-header">
+                        <span id="question-category" class="question-category">JavaScript</span>
+                        <span id="question-difficulty" class="question-difficulty">Easy</span>
+                    </div>
+                    <h2 id="question-text" class="question-text" data-testid="question-text">Loading question...</h2>
+                    <div id="question-image" class="question-image hidden"></div>
+                </div>
+
+                <div class="options-container" data-testid="options-container">
+                    <div class="options-grid">
+                        <!-- Options will be dynamically generated -->
+                    </div>
+                </div>
+            </main>
+
+            <footer class="quiz-footer">
+                <div class="lifelines">
+                    <button id="lifeline-50-50" class="lifeline-button" data-testid="lifeline-50-50" aria-label="Remove two wrong answers">
+                        <span>50/50</span>
+                    </button>
+                    <button id="lifeline-skip" class="lifeline-button" data-testid="lifeline-skip" aria-label="Skip this question">
+                        <span>Skip</span>
+                    </button>
+                    <button id="lifeline-time" class="lifeline-button" data-testid="lifeline-time" aria-label="Add extra time">
+                        <span>+10s</span>
+                    </button>
+                </div>
+                
+                <button id="next-question" class="next-button disabled" data-testid="next-question" disabled>
+                    <span>Next Question</span>
+                    <svg class="button-icon" viewBox="0 0 24 24">
+                        <path d="M8.59 16.59L13.17 12 8.59 7.41 10 6l6 6-6 6-1.41-1.41z"/>
+                    </svg>
+                </button>
+            </footer>
+        </div>
+
+        <!-- Results Screen -->
+        <div id="results-screen" class="screen results-screen hidden" data-testid="results-screen">
+            <header class="results-header">
+                <h1>Quiz Complete!</h1>
+            </header>
+
+            <main class="results-content">
+                <div class="results-card glass-card">
+                    <div class="score-display-large">
+                        <div class="score-circle">
+                            <span id="final-score" class="final-score" data-testid="final-score">0</span>
+                            <span class="score-total">/ 100</span>
+                        </div>
+                        <div class="score-details">
+                            <h2 id="score-message">Great Job!</h2>
+                            <p id="score-description">You answered correctly!</p>
+                        </div>
+                    </div>
+
+                    <div class="results-stats">
+                        <div class="stat-row">
+                            <span class="stat-label">Accuracy</span>
+                            <span id="accuracy-percentage" class="stat-value">0%</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Time Taken</span>
+                            <span id="time-taken" class="stat-value">0:00</span>
+                        </div>
+                        <div class="stat-row">
+                            <span class="stat-label">Questions</span>
+                            <span id="questions-answered" class="stat-value">0 / 0</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="category-breakdown glass-card">
+                    <h3>Category Breakdown</h3>
+                    <div id="category-stats" class="category-stats">
+                        <!-- Category stats will be generated here -->
+                    </div>
+                </div>
+
+                <div class="results-actions">
+                    <button id="retry-quiz" class="action-button secondary" data-testid="retry-quiz">
+                        <svg class="button-icon" viewBox="0 0 24 24">
+                            <path d="M17.65 6.35C16.2 4.9 14.21 4 12 4c-4.42 0-7.99 3.58-7.99 8s3.57 8 7.99 8c3.73 0 6.84-2.55 7.73-6h-2.08c-.82 2.33-3.04 4-5.65 4-3.31 0-6-2.69-6-6s2.69-6 6-6c1.66 0 3.14.69 4.22 1.78L13 11h7V4l-2.35 2.35z"/>
+                        </svg>
+                        <span>Retry Quiz</span>
+                    </button>
+                    <button id="review-answers" class="action-button primary" data-testid="review-answers">
+                        <svg class="button-icon" viewBox="0 0 24 24">
+                            <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-2 15l-5-5 1.41-1.41L10 14.17l7.59-7.59L19 8l-9 9z"/>
+                        </svg>
+                        <span>Review Answers</span>
+                    </button>
+                    <button id="results-home" class="action-button secondary" data-testid="results-home">
+                        <svg class="button-icon" viewBox="0 0 24 24">
+                            <path d="M10 20v-6h4v6h5v-8h3L12 3 2 12h3v8z"/>
+                        </svg>
+                        <span>Home</span>
+                    </button>
+                </div>
+            </main>
+        </div>
+
+        <!-- Review Screen -->
+        <div id="review-screen" class="screen review-screen hidden" data-testid="review-screen">
+            <header class="review-header">
+                <button id="review-back" class="back-button" aria-label="Back to results">
+                    <svg viewBox="0 0 24 24">
+                        <path d="M20 11H7.83l5.59-5.59L12 4l-8 8 8 8 1.41-1.41L7.83 13H20v-2z"/>
+                    </svg>
+                </button>
+                <h1>Review Answers</h1>
+                <div class="review-controls">
+                    <button id="review-incorrect-only" class="filter-button" data-testid="review-incorrect-only">
+                        <span>Show Incorrect Only</span>
+                    </button>
+                </div>
+            </header>
+
+            <main class="review-content">
+                <div id="review-questions" class="review-questions">
+                    <!-- Review questions will be generated here -->
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Toast Container -->
+    <div id="toast-container" class="toast-container" data-testid="toast-container"></div>
+
+    <script src="app.js"></script>
+</body>
+</html>
